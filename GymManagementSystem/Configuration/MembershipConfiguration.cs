@@ -12,7 +12,7 @@ namespace GymManagementSystem.Configuration
 
             builder.Property(x => x.CreatedAt).HasDefaultValueSql("GetDate()");
 
-            builder.HasOne(m => m.Plan).WithMany(p => p.MemberShips).HasForeignKey(m => m.PlanId).OnDelete(DeleteBehavior.Restrict);
+            builder.HasOne(m => m.Plan).WithMany(p => p.PlanSubscriptions).HasForeignKey(m => m.PlanId).OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

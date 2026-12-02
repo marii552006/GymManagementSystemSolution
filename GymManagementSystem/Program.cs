@@ -1,6 +1,9 @@
 using GymManagementSystem.Contexts;
+using GymManagementSystem.Profiles;
 using GymManagementSystem.Reposatories.Classes;
 using GymManagementSystem.Reposatories.Interfaces;
+using GymManagementSystem.Services.Classes;
+using GymManagementSystem.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem
@@ -19,8 +22,13 @@ namespace GymManagementSystem
             });
             builder.Services.AddScoped<IPlanRepository,PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
-            //builder.Services.AddSingleton<IPlanRepository, PlanRepository>();
-            //builder.Services.AddTransient<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddAutoMapper(opt =>
+            {
+                opt.AddProfile(new MappingProfile());
+            });
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
