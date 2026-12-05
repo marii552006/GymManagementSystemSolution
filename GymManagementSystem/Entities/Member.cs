@@ -3,6 +3,6 @@
     public class Member:GymUser
     {
     public string? photo { get; set; }
-    public ICollection<MemberShip> MemberShips { get; set; } = new HashSet<MemberShip>();
+    public ICollection<MemberShip> MemberSubscriptions { get; set; } = new HashSet<MemberShip>();
     }
 }

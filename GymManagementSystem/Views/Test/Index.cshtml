@@ -1,48 +1,71 @@
-﻿@model int
-@addTagHelper * , Microsoft.AspNetCore.Mvc.TagHelpers
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
 @{
+    // 1. C# code block
     string pageTitle = "Route Academy";
-    int age = 25;
+    int age = 22;
     List<int> numbers = new List<int>() { 1, 2, 3, 4, 5 };
 }
 
-<h2>@Model</h2>
-
+<!DOCTYPE html>
 <html>
-    <head>
-        <title>@pageTitle</title>
-    </head>
-    <body>
-        <h1>Welcome to Route</h1>
-        <h2>@pageTitle</h2>
-        <h2>@age</h2>
+<head>
+    <title>@pageTitle</title>
+</head>
+<body>
 
+    <!-- 2. Normal HTML -->
+    <h1>Welcome to Route</h1>
 
-        <p>@age + 1</p>
-        <p>@(age+1)</p>
+    <!-- 3. Implicit Razor expression -->
+    <h2>@pageTitle</h2>
+    <p>Age: @age</p>
 
-        @if(age >=18)
-        {
-            <p>Adult</p>
-        }
-        else
-        {
-            <p>Under Age</p>
-        }
-        <ul>
-            @foreach(int n in numbers)
-            {
-<li>number: @n</li>
+    <!-- 4. Explicit Razor expression  -->
+    <p>Wrong: @age + 1</p>          @* prints: 22 + 1 *@
+    <p>Right: @(age + 1)</p>        @* prints: 23 *@
+
+    <!-- 5. If condition -->
+    @if (age >= 18)
+    {
+        <p>You are an adult.</p>
     }
+    else
+    {
+        <p>You are under 18.</p>
+    }
+
+    <!-- 6. Loops: foreach -->
+    <ul>
+        @foreach (int n in numbers)
+        {
+            <li>Number: @n</li>
+        }
     </ul>
-    <a href="/Home/Index">Test link</a>
 
-    <a asp-controller="Home" asp-action="Index">Test Link</a>
+    <!-- 7. Tag Helpers -->
+    <h3>Tag Helpers</h3>
 
-    <a asp-controller="Test" asp-action="Hamada" asp-route-id="5">Test Link</a>
+    <!-- Anchor Tag Helper: generates href="/Home/Index" -->
+    <a asp-controller="Home" asp-action="Index">Home</a>
+
+    <!-- Route values: generates href="/Products/Details/5" -->
+    <a asp-controller="Products" asp-action="Details" asp-route-id="5">Product 5</a>
 
 
-<!-- Html Comment => Render browser -->
-	@*This is a Razor comment => Not Rendered in browser *@
+    <!-- Environment Tag Helper -->
+    <environment include="Development">
+        <p>Running in Development</p>
+    </environment>
+
+    <environment exclude="Development">
+        <p>Running in Production</p>
+    </environment>
+
+    <!-- 8. HTML comment -->
+    <!-- This comment appears in the page source. -->
+    <!-- 9. Razor comment -->
+    @* This comment will not appear in the browser. *@
 
 </body>
+</html>

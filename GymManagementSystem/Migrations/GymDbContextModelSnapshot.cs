@@ -55,7 +55,7 @@ namespace GymManagementSystem.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar");
 
-                    b.Property<string>("PhoneNumber")
+                    b.Property<string>("Phone")
                         .IsRequired()
                         .HasMaxLength(11)
                         .HasColumnType("varchar");
@@ -87,7 +87,7 @@ namespace GymManagementSystem.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.HasIndex("PhoneNumber")
+                    b.HasIndex("Phone")
                         .IsUnique();
 
                     b.ToTable("Members", t =>
@@ -263,7 +263,7 @@ namespace GymManagementSystem.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar");
 
-                    b.Property<string>("PhoneNumber")
+                    b.Property<string>("Phone")
                         .IsRequired()
                         .HasMaxLength(11)
                         .HasColumnType("varchar");
@@ -295,7 +295,7 @@ namespace GymManagementSystem.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.HasIndex("PhoneNumber")
+                    b.HasIndex("Phone")
                         .IsUnique();
 
                     b.ToTable("Trainers", t =>
@@ -311,13 +311,13 @@ namespace GymManagementSystem.Migrations
             modelBuilder.Entity("GymManagementSystem.Entities.MemberShip", b =>
                 {
                     b.HasOne("GymManagementSystem.Entities.Member", "Member")
-                        .WithMany("MemberShips")
+                        .WithMany("MemberSubscriptions")
                         .HasForeignKey("MemberId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("GymManagementSystem.Entities.Plan", "Plan")
-                        .WithMany("MemberShips")
+                        .WithMany("PlanSubscriptions")
                         .HasForeignKey("PlanId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -340,12 +340,12 @@ namespace GymManagementSystem.Migrations
 
             modelBuilder.Entity("GymManagementSystem.Entities.Member", b =>
                 {
-                    b.Navigation("MemberShips");
+                    b.Navigation("MemberSubscriptions");
                 });
 
             modelBuilder.Entity("GymManagementSystem.Entities.Plan", b =>
                 {
-                    b.Navigation("MemberShips");
+                    b.Navigation("PlanSubscriptions");
                 });
 
             modelBuilder.Entity("GymManagementSystem.Entities.Trainer", b =>

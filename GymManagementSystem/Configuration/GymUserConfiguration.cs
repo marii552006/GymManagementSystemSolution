@@ -9,10 +9,10 @@ namespace GymManagementSystem.Configuration
         public void Configure(EntityTypeBuilder<T> builder)
         {
             builder.Property(u => u.Name).HasColumnType("varchar").HasMaxLength(50);
-            builder.Property(u => u.PhoneNumber).HasColumnType("varchar").HasMaxLength(11);
+            builder.Property(u => u.Phone).HasColumnType("varchar").HasMaxLength(11);
             builder.ComplexProperty(u => u.Address);
             builder.HasIndex(u => u.Email).IsUnique();
-            builder.HasIndex(u => u.PhoneNumber).IsUnique();
+            builder.HasIndex(u => u.Phone).IsUnique();
 
             builder.ToTable(t =>
             {
