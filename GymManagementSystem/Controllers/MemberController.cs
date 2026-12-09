@@ -8,9 +8,11 @@ namespace GymManagementSystem.Controllers
     public class MemberController: Controller
     {
     private readonly IMemberService _memberService;
-        public MemberController(IMemberService memberService)
+    private readonly IAttachmentService _attachmentService;
+        public MemberController(IMemberService memberService ,IAttachmentService attachmentService)
         {
             _memberService = memberService;
+            _attachmentService = attachmentService;
         }
         public async Task<IActionResult> Index(CancellationToken ct)
         {
@@ -114,6 +116,21 @@ namespace GymManagementSystem.Controllers
             
             TempData["SuccessMessage"] = "Member deleted successfully";
             return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> Picture(int memberId, CancellationToken ct)
+        {
+            var photo = await _memberService.GetMemberPhotoAsync(memberId, ct);
+            if (string.IsNullOrEmpty(photo))
+            {
+                return NotFound();
+            }
+            var file = _attachmentService.GetFile(photo, "MemberPictures");
+            if(file is null)
+            {
+                return NotFound();
+            }
+            return File(file.Value.Stream, file.Value.ContentType);
         }
     }
 }

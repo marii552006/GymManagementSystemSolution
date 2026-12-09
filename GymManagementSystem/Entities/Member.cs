@@ -2,7 +2,7 @@
 {
     public class Member:GymUser
     {
-    public string? photo { get; set; }
+    public string? Photo { get; set; }
     public ICollection<MemberShip> MemberSubscriptions { get; set; } = new HashSet<MemberShip>();
     }
 }
